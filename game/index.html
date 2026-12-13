@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Banner — a turn-based tactics game</title>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>
+      <div><h1>ASHEN BANNER</h1><p id="battle-name">The Vale of Cinders</p></div>
+    </div>
+    <div id="objective" role="status"></div>
+    <div class="top-actions">
+      <button id="btn-help" type="button">? How to play</button>
+      <button id="btn-sound" type="button" aria-pressed="true">♪ Sound on</button>
+      <button id="btn-restart" type="button">↺ Restart battle</button>
+    </div>
+  </header>
+
+  <section id="turn-ribbon" aria-label="Turn order">
+    <span class="ribbon-label">TURN ORDER</span>
+    <ol id="ribbon-list"></ol>
+    <span id="round-label"></span>
+  </section>
+
+  <main id="stage">
+    <section id="board-wrap" aria-label="Battlefield">
+      <div id="board"></div>
+      <div id="banner" aria-live="polite"></div>
+      <div id="floaters" aria-hidden="true"></div>
+    </section>
+
+    <aside id="side">
+      <section id="unit-card" class="panel"></section>
+      <section id="forecast" class="panel"></section>
+      <section id="actions" class="panel"></section>
+      <section id="log-panel" class="panel">
+        <h2>Battle log</h2>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="hints">
+    <span><b>Click</b> tile / unit</span><span><b>Arrows / WASD</b> cursor</span>
+    <span><b>Enter</b> confirm</span><span><b>1–4</b> actions</span>
+    <span><b>Tab</b> next unit</span><span><b>U</b> undo move</span>
+    <span><b>Esc</b> cancel</span><span><b>Space</b> wait / end activation</span>
+  </footer>
+</div>
+
+<div id="overlay" hidden></div>
+<p id="sr-status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
